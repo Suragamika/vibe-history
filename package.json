@@ -1,0 +1,138 @@
+{
+  "name": "vibe-history",
+  "displayName": "Vibe History",
+  "description": "意图记忆管家 — 记录你的 AI Prompt，永远不再忘记为什么写了这段代码",
+  "version": "0.3.0",
+  "publisher": "vibe-history",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "vibe coding",
+    "AI",
+    "prompt",
+    "history",
+    "intent",
+    "TDD"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vibe-history",
+          "title": "Vibe History",
+          "icon": "$(lightbulb)"
+        }
+      ]
+    },
+    "views": {
+      "vibe-history": [
+        {
+          "type": "webview",
+          "id": "vibeHistory.sidebar",
+          "name": "Vibe History"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "vibeHistory.recordPrompt",
+        "title": "Vibe History: Record Prompt"
+      },
+      {
+        "command": "vibeHistory.recordAndCopy",
+        "title": "Vibe History: Record Prompt & Copy to Clipboard"
+      },
+      {
+        "command": "vibeHistory.openTimeline",
+        "title": "Vibe History: Open Timeline"
+      },
+      {
+        "command": "vibeHistory.showHistory",
+        "title": "Vibe History: Show History"
+      },
+      {
+        "command": "vibeHistory.configureAI",
+        "title": "Vibe History: Configure AI Provider"
+      },
+      {
+        "command": "vibeHistory.exportMarkdown",
+        "title": "Vibe History: Export as Markdown"
+      },
+      {
+        "command": "vibeHistory.exportJSON",
+        "title": "Vibe History: Export as JSON"
+      },
+      {
+        "command": "vibeHistory.showDashboard",
+        "title": "Vibe History: Show Statistics Dashboard"
+      },
+      {
+        "command": "vibeHistory.vibeCommit",
+        "title": "Vibe History: Record Prompt & Git Commit"
+      }
+    ],
+    "configuration": {
+      "title": "Vibe History",
+      "properties": {
+        "vibeHistory.ai.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用 AI 分析功能（自动总结、标签、优化建议）"
+        },
+        "vibeHistory.ai.provider": {
+          "type": "string",
+          "enum": ["deepseek", "openai", "anthropic", "custom"],
+          "default": "deepseek",
+          "description": "AI 服务商"
+        },
+        "vibeHistory.ai.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "AI API Key"
+        },
+        "vibeHistory.ai.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "自定义 API Base URL（仅 custom 模式需要）"
+        },
+        "vibeHistory.ai.model": {
+          "type": "string",
+          "default": "",
+          "description": "模型名称（留空使用默认）"
+        },
+        "vibeHistory.notifications.onSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "保存文件时提醒记录 Prompt"
+        },
+        "vibeHistory.notifications.saveInterval": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 60,
+          "description": "保存提醒的最小间隔（分钟），避免频繁打扰"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^3.0.0"
+  }
+}
