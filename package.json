@@ -3,7 +3,7 @@
   "displayName": "Vibe History",
   "description": "意图记忆管家 — 记录你的 AI Prompt，永远不再忘记为什么写了这段代码",
   "version": "0.3.0",
-  "publisher": "vibe-history",
+  "publisher": "Suragamika",
   "engines": {
     "vscode": "^1.85.0"
   },

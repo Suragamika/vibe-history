@@ -83,7 +83,7 @@ Prompt: 给搜索框加上防抖功能，延迟300ms，使用lodash的debounce
 
 ```bash
 # 从源码安装
-git clone https://github.com/your-username/vibe-history.git
+git clone https://github.com/Suragamika/vibe-history.git
 cd vibe-history
 npm install
 npm run compile
@@ -198,7 +198,7 @@ Cmd+Shift+P → "Vibe History: Configure AI Provider"
 ### 开发
 
 ```bash
-git clone https://github.com/your-username/vibe-history.git
+git clone https://github.com/Suragamika/vibe-history.git
 cd vibe-history
 npm install
 npm run compile

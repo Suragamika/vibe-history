@@ -74,7 +74,7 @@ Auto-detects VS Code language. Supports **English**, **简体中文**, and **日
 ### Install from Source
 
 ```bash
-git clone https://github.com/your-username/vibe-history.git
+git clone https://github.com/Suragamika/vibe-history.git
 cd vibe-history
 npm install
 npm run compile
@@ -131,7 +131,7 @@ your-project/
 ## 🛠️ Development
 
 ```bash
-git clone https://github.com/your-username/vibe-history.git
+git clone https://github.com/Suragamika/vibe-history.git
 cd vibe-history
 npm install
 npm run compile && node out/test.js  # Run 27 automated tests
